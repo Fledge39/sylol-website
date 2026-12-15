@@ -148,7 +148,7 @@ figure.feature figcaption{text-align:center;font-size:1rem;margin-top:12px;color
 .tile{display:inline-flex;align-items:center;justify-content:center;width:clamp(42px,11vw,54px);height:clamp(48px,12vw,60px);background:var(--parchment);color:#4a3205;border:3px solid var(--gold-bright);border-radius:10px;font-family:"Cinzel",serif;font-weight:700;font-size:clamp(1.4rem,5vw,1.75rem);box-shadow:var(--shadow)}
 .anagram-label{font-family:"Cinzel",serif;letter-spacing:.16em;font-size:1rem;color:var(--gold-soft);text-transform:uppercase;font-weight:700;min-width:74px}
 .field-diagram{background:var(--stone);border:1px solid var(--gold);border-radius:var(--radius);padding:26px;margin:28px 0;box-shadow:var(--shadow)}
-.field-diagram svg{width:100%;height:auto;display:block}
+.field-diagram svg{width:100%;height:auto;display:block}.field-diagram img{width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:10px}.rings-figure img{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:10px}
 .field-caption{text-align:center;color:var(--gold-soft);font-weight:700;font-family:"Cinzel",serif;letter-spacing:.06em;margin:14px 0 0;font-size:1.02rem}
 .quote-stack{display:grid;gap:18px;margin:26px 0}
 .big-quote{background:var(--stone);border:1px solid var(--gold);border-top:5px solid var(--gold-bright);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin:0}
@@ -464,31 +464,12 @@ figure.feature.wide img{max-width:920px}
     <p class="lead">Look closely at a tree cut open, and look closely at your own fingertip. You are looking at the same kind of miracle: a pattern that belongs to one life only, and to no other.</p>
     <div class="rings-grid">
       <figure class="rings-figure">
-        <svg viewBox="0 0 300 300" role="img" aria-label="Concentric tree rings — circle inside circle inside circle, the growth rings of a tree">
-          <g fill="none" stroke="#e8b923" stroke-width="3">
-            <circle cx="150" cy="150" r="138" stroke="#c9962e"/>
-            <circle cx="148" cy="152" r="116"/>
-            <circle cx="152" cy="148" r="94" stroke="#c9962e"/>
-            <circle cx="149" cy="151" r="72"/>
-            <circle cx="151" cy="149" r="50" stroke="#c9962e"/>
-            <circle cx="150" cy="150" r="29"/>
-          </g>
-          <circle cx="150" cy="150" r="9" fill="#e8b923"/>
-        </svg>
+        <img src="assets/img-tree-rings-detailed.webp" alt="Detailed cross-section of an ancient tree trunk — intricate concentric growth rings in gold and warm wood grain on deep navy" loading="lazy" />
         <figcaption>🌳 Tree Rings</figcaption>
         <p>As a tree grows, it lays down ring after ring — <strong>concentric circles</strong>, one inside the next. Each ring marks a year of growth: the seasons, the rain, the drought, all written into the wood.</p>
       </figure>
       <figure class="rings-figure">
-        <svg viewBox="0 0 300 300" role="img" aria-label="A fingerprint whorl — swirling ridges curling around a centre point, unique to one person">
-          <g fill="none" stroke="#e8b923" stroke-width="3" stroke-linecap="round">
-            <path d="M150 22 C 226 22 278 76 278 150 C 278 224 226 278 152 278 C 84 278 30 232 24 168" stroke="#c9962e"/>
-            <path d="M150 48 C 210 48 252 92 252 150 C 252 208 210 252 150 252 C 96 252 54 216 48 164 C 44 124 66 92 98 78"/>
-            <path d="M150 74 C 196 74 226 106 226 150 C 226 196 194 226 150 226 C 108 226 78 200 74 162 C 71 128 90 102 118 94" stroke="#c9962e"/>
-            <path d="M150 100 C 182 100 200 122 200 150 C 200 180 180 200 150 200 C 122 200 100 182 99 156 C 98 130 116 112 138 108"/>
-            <path d="M150 124 C 168 124 176 136 176 150 C 176 166 166 176 151 176 C 137 176 126 166 126 152 C 126 139 137 129 149 128" stroke="#c9962e"/>
-          </g>
-          <circle cx="150" cy="151" r="6" fill="#e8b923"/>
-        </svg>
+        <img src="assets/img-fingerprint-detailed.webp" alt="Detailed fingerprint whorl — intricate glowing gold ridges swirling around the centre on deep navy" loading="lazy" />
         <figcaption>☝️ Fingerprints</figcaption>
         <p>Your fingerprints are <strong>swirling ridges</strong> that form <strong>early in development</strong>, before you are even born — and they stay yours, unchanged, for your whole life.</p>
       </figure>
@@ -645,43 +626,7 @@ figure.feature.wide img{max-width:920px}
     </div>
 
     <div class="field-diagram">
-      <svg viewBox="0 0 920 430" role="img" aria-label="Diagram: on the left, planet Earth surrounded by the loops of its own electromagnetic field; on the right, a human heart surrounded by the rings of its electromagnetic field, the strongest field in the body, reaching beyond the body">
-        <defs>
-          <radialGradient id="earthGrad" cx="38%" cy="34%" r="80%">
-            <stop offset="0%" stop-color="#8fce7a"/>
-            <stop offset="45%" stop-color="#2e7d5b"/>
-            <stop offset="100%" stop-color="#14507e"/>
-          </radialGradient>
-          <radialGradient id="heartGrad" cx="40%" cy="30%" r="85%">
-            <stop offset="0%" stop-color="#d95f43"/>
-            <stop offset="100%" stop-color="#7e2413"/>
-          </radialGradient>
-        </defs>
-        <line x1="460" y1="24" x2="460" y2="336" stroke="#c9962e" stroke-width="1.5" stroke-dasharray="5 7" opacity=".65"/>
-        <g fill="none" stroke="#e8b923" stroke-width="2" opacity=".7">
-          <ellipse cx="230" cy="180" rx="82" ry="58"/>
-          <ellipse cx="230" cy="180" rx="118" ry="84"/>
-          <ellipse cx="230" cy="180" rx="154" ry="110"/>
-          <ellipse cx="230" cy="180" rx="190" ry="136"/>
-        </g>
-        <line x1="196" y1="66" x2="264" y2="294" stroke="#e8b923" stroke-width="2.5" opacity=".8"/>
-        <circle cx="230" cy="180" r="54" fill="url(#earthGrad)" stroke="#f5c542" stroke-width="2.5"/>
-        <path d="M204 148 q14 -12 28 -4 q-4 14 -18 18 q-12 2 -16 -6 q0 -6 6 -8 Z" fill="#cfe89a" opacity=".75"/>
-        <path d="M238 196 q16 -4 24 8 q-2 14 -16 16 q-14 0 -16 -12 q0 -8 8 -12 Z" fill="#cfe89a" opacity=".65"/>
-        <g fill="none" stroke="#e8b923" stroke-width="2" opacity=".7">
-          <ellipse cx="690" cy="180" rx="96" ry="72"/>
-          <ellipse cx="690" cy="180" rx="132" ry="98"/>
-          <ellipse cx="690" cy="180" rx="168" ry="124"/>
-          <ellipse cx="690" cy="180" rx="204" ry="150"/>
-        </g>
-        <path d="M690 252 C642 208 614 178 614 142 C614 112 636 94 661 94 C677 94 687 104 690 116 C693 104 703 94 719 94 C744 94 766 112 766 142 C766 178 738 208 690 252 Z" fill="url(#heartGrad)" stroke="#f5c542" stroke-width="2.5"/>
-        <text x="230" y="362" text-anchor="middle" fill="#f5c542" font-family="Cinzel, Georgia, serif" font-size="23" font-weight="700" letter-spacing="3">THE EARTH</text>
-        <text x="230" y="394" text-anchor="middle" fill="#e3d7ba" font-size="17">Its own electromagnetic field,</text>
-        <text x="230" y="418" text-anchor="middle" fill="#e3d7ba" font-size="17">wrapped around the whole planet</text>
-        <text x="690" y="362" text-anchor="middle" fill="#f5c542" font-family="Cinzel, Georgia, serif" font-size="23" font-weight="700" letter-spacing="3">YOUR HEART</text>
-        <text x="690" y="394" text-anchor="middle" fill="#e3d7ba" font-size="17">The strongest field in your body —</text>
-        <text x="690" y="418" text-anchor="middle" fill="#e3d7ba" font-size="17">measurable beyond your body</text>
-      </svg>
+      <img src="assets/img-earth-heart-book.webp" alt="Earth Is Heart artwork from the SYLOL book — planet Earth shaped as a heart, glowing gold and teal energy field around it, roots below, ancient gold border on deep navy" loading="lazy" />
       <p class="field-caption">☥ One field around the planet. One field around your heart. That is your bioelectromagnetic field.</p>
     </div>
 
@@ -1933,7 +1878,7 @@ figure.feature.wide img{max-width:920px}
   </div>
 </div>
 
-<script src="images1.js"></script><script src="images2.js"></script><script src="images3.js"></script>
+<script src="images1.js"></script><script src="images2.js"></script><script src="images3.js"></script><script src="images4.js"></script>
 <script>
 (function(){var d=window.SYLOL_IMG||{};
 document.documentElement.style.setProperty('--ankh-watermark','url('+d['assets/img-512ca583967bc653.webp']+')');
