@@ -131,6 +131,8 @@ figure.feature figcaption{text-align:center;font-size:1rem;margin-top:12px;color
 .thermal-step strong{display:block;font-family:"Cinzel",serif;color:#4a3205;font-size:1.08rem;margin-bottom:4px}
 .thermal-step p{margin:0;font-size:1rem;line-height:1.55;color:#3d2f0d}
 .how-order{background:var(--stone-2);border:1px solid var(--gold);border-radius:var(--radius);padding:26px;margin-top:34px}
+.product.portrait img{aspect-ratio:3/4.1}
+.jeans-scene{margin-top:30px;padding:26px 22px 30px;border:1px solid var(--gold);border-radius:var(--radius);background:radial-gradient(ellipse 90% 46% at 50% -6%,rgba(190,220,255,.28),rgba(190,220,255,0) 60%),linear-gradient(180deg,#0d2148 0%,#0a1a33 46%,#12294d 47%,#0a1a33 78%,#071426 100%);box-shadow:var(--shadow)}
 .how-order ol{margin:0;padding-left:24px;font-size:1.08rem}
 .how-order li{margin-bottom:.5em}
 .disclaimer{margin-top:30px;font-size:.98rem;line-height:1.65;color:var(--muted)}
@@ -1288,6 +1290,45 @@ figure.feature.wide img{max-width:920px}
       </article>
     </div>
 
+    <div class="jeans-scene">
+    <h3 class="shop-group-title">👖 ROOTED Jeans — Roots on the Pocket</h3>
+    <p class="shop-group-sub">ROOTED jeans for men and women — gold roots growing across one back pocket only, nothing down the leg. Grounded, calm, and clean, under the mountains and the falling water. Tap a colour and the jeans picture changes to that colour.</p>
+    <div class="shop-grid">
+      <article class="product portrait">
+        <img src="assets/rooted-jeans-mens-dark-blue.webp" alt="Men's ROOTED jeans in dark blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Men's</span>
+          <h3>Men's ROOTED Jeans</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. The roots you stand on, carried with you. Shown from the back so you can see the pocket work.</p>
+          <p class="colour-label">Choose your colour:</p>
+          <div class="swatches" role="group" aria-label="Colour choices for Men's ROOTED Jeans">
+            <button type="button" class="swatch selected" data-colour="Dark Blue" data-img="assets/rooted-jeans-mens-dark-blue.webp" data-alt="Men's ROOTED jeans in dark blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#1d3357" aria-label="Dark Blue" title="Dark Blue"></button>
+            <button type="button" class="swatch" data-colour="Light Blue" data-img="assets/rooted-jeans-mens-light-blue.webp" data-alt="Men's ROOTED jeans in light blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#7ea6cf" aria-label="Light Blue" title="Light Blue"></button>
+            <button type="button" class="swatch" data-colour="Black" data-img="assets/rooted-jeans-mens-black.webp" data-alt="Men's ROOTED jeans in black denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#141414" aria-label="Black" title="Black"></button>
+          </div>
+          <p class="selected-colour">Your colour: <strong>Dark Blue</strong></p>
+          <a class="order-this" href="#order-info" data-order="Men's ROOTED Jeans">Order This Piece →</a>
+        </div>
+      </article>
+      <article class="product portrait">
+        <img src="assets/rooted-jeans-womens-light-blue.webp" alt="Women's ROOTED jeans in light blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Women's</span>
+          <h3>Women's ROOTED Jeans</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
+          <p class="colour-label">Choose your colour:</p>
+          <div class="swatches" role="group" aria-label="Colour choices for Women's ROOTED Jeans">
+            <button type="button" class="swatch selected" data-colour="Light Blue" data-img="assets/rooted-jeans-womens-light-blue.webp" data-alt="Women's ROOTED jeans in light blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#7ea6cf" aria-label="Light Blue" title="Light Blue"></button>
+            <button type="button" class="swatch" data-colour="Black" data-img="assets/rooted-jeans-womens-black.webp" data-alt="Women's ROOTED jeans in black denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#141414" aria-label="Black" title="Black"></button>
+            <button type="button" class="swatch" data-colour="Dark Blue" data-img="assets/rooted-jeans-womens-dark-blue.webp" data-alt="Women's ROOTED jeans in dark blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#1d3357" aria-label="Dark Blue" title="Dark Blue"></button>
+          </div>
+          <p class="selected-colour">Your colour: <strong>Light Blue</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans">Order This Piece →</a>
+        </div>
+      </article>
+    </div>
+    </div>
+
     <div class="how-order" id="order-info">
       <h3>How to Order — and How Shipping Works</h3>
       <p class="order-summary" id="orderSummary" aria-live="polite"></p>
@@ -1893,6 +1934,7 @@ figure.feature.wide img{max-width:920px}
 <script src="images9.js?v=mudra1"></script>
 <script src="images10.js?v=bw1"></script>
 <script src="images11.js?v=glasses1"></script>
+<script src="images12.js?v=jeans1"></script>
 <script>
 (function(){var d=window.SYLOL_IMG||{};
 document.documentElement.style.setProperty('--ankh-watermark','url('+d['assets/img-512ca583967bc653.webp']+')');
