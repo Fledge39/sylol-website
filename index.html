@@ -114,7 +114,7 @@ figure.feature figcaption{text-align:center;font-size:1rem;margin-top:12px;color
 .shop-group-sub{color:var(--muted);margin:0 0 18px;font-size:1.02rem}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .product{background:var(--stone);border:1px solid var(--gold);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.product img{width:100%;aspect-ratio:4/3.4;object-fit:cover;background:#e9e2d2}
+.product img{width:100%;aspect-ratio:4/3.4;object-fit:contain;background:#e9e2d2}
 .product-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .product-body h3{margin:0;color:var(--gold-pale);font-size:1.28rem}
 .product-body p{margin:0;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
@@ -378,6 +378,32 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .athletic-banner img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 22%}
 .athletic-banner-text{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;background:linear-gradient(0deg,rgba(5,13,26,.9),transparent)}
 .athletic-banner-text p{margin:6px 0 0;font-family:"Cinzel",serif;font-size:1.4rem;color:var(--gold-pale)}
+.product.candle img{aspect-ratio:4/5;object-position:center 60%}
+.scene-lotus{background-image:var(--scene-lotus),radial-gradient(ellipse at 50% 0%,#12294d,#050d1a 70%)}
+.scene-pyramids{background-image:var(--scene-pyramids),radial-gradient(ellipse at 50% 0%,#12294d,#050d1a 70%)}
+.scene-garden{background-image:var(--scene-garden),radial-gradient(ellipse at 50% 0%,#12294d,#050d1a 70%)}
+.scene-cave{background-image:var(--scene-cave),radial-gradient(ellipse at 50% 0%,#12294d,#050d1a 70%)}
+
+/* Picture viewer (lightbox) — tap any product picture to see it big */
+.product img,.book-card img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(3,8,16,.96);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:zoom-in;min-height:0}
+.lb-stage.zoomed{cursor:grab}
+.lb-stage.zoomed:active{cursor:grabbing}
+.lb-img{max-width:94vw;max-height:80vh;object-fit:contain;border:2px solid var(--gold);border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none;touch-action:none;background:#e9e2d2}
+.lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:rgba(7,20,38,.85);color:var(--gold-pale);font-size:1.5rem;line-height:1;cursor:pointer;z-index:2}
+.lb-btn:hover,.lb-btn:focus-visible{background:var(--gold);color:#1a1204;outline:none}
+.lb-close{top:14px;right:14px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+.lb-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,20,38,.92);border-top:1px solid var(--gold)}
+.lb-caption{font-family:"Lora",Georgia,serif;color:var(--gold-soft);font-size:1rem;flex:1 1 200px}
+.lb-count{color:var(--gold-pale);font-size:.95rem;min-width:52px;text-align:center}
+.lb-zoom{display:flex;gap:8px}
+.lb-zoom button{min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--gold-pale);font-size:1.15rem;cursor:pointer}
+.lb-zoom button:hover,.lb-zoom button:focus-visible{background:var(--gold);color:#1a1204;outline:none}
+@media (max-width:640px){.lb-img{max-height:74vh}.lb-btn{width:44px;height:44px}.lb-prev{left:6px}.lb-next{right:6px}}
 </style>
 </head>
 <body>
@@ -435,7 +461,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 </section>
 
 <!-- ===== SANCTUARY — a calm welcome right after the hero ===== -->
-<section class="section scene scene-plateau sanctuary" id="sanctuary">
+<section class="section sanctuary scene scene-lotus" id="sanctuary">
   <div class="wrap">
     <p class="kicker">Welcome Home</p>
     <h2>Breathe. You Belong Here.</h2>
@@ -547,7 +573,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- BROKEN HEART — alongside the Resentment teaching -->
 
 
-<section class="section section-stone" id="broken-heart">
+<section class="section section-stone scene scene-waterfall" id="broken-heart">
   <div class="wrap">
     <p class="kicker">Resentment — to feel again</p>
     <h2>Broken Heart: When the Hurt Sits in the Heart</h2>
@@ -607,7 +633,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- SEVEN LEVELS OF REALITY -->
 
 
-<section class="section section-stone" id="levels">
+<section class="section section-stone scene scene-pyramids" id="levels">
   <div class="wrap">
     <p class="kicker">Keith&rsquo;s teaching framework</p>
     <h2>The Seven Levels of Reality</h2>
@@ -636,7 +662,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- ENERGY FIELD / THERMAL PAINT -->
 
 
-<section class="section section-deep" id="field">
+<section class="section section-deep scene scene-cave" id="field">
   <div class="wrap">
     <p class="kicker">Your energy, made visible</p>
     <h2>Your Bioelectromagnetic Field</h2>
@@ -684,6 +710,37 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     <p class="small">Workshop dates, times, and places are set by the program. Contact Keith to join — see the Join section below.</p>
   </div>
 </section>
+<section class="section section-deep scene scene-cave" id="candle-workshops">
+  <div class="wrap">
+    <p class="kicker">Hands-on at the center</p>
+    <h2>Candle &amp; Copper Workshops</h2>
+    <div class="rule" aria-hidden="true"><span>☥</span></div>
+    <p class="lead">Part of the SYLOL vision is a place where you work with your hands. Come in, sit down, and make something real yourself — your own herbal candle, or your own copper piece.</p>
+    <div class="sanctuary-grid">
+      <div class="panel reveal">
+        <h3>🕯 Herbal Candle Workshops</h3>
+        <p>Make your own meditation candle from plain, natural wax — never coloured — and scent it with real herbs you choose: lavender, sage, rosemary, vetiver and more. You learn what each herb carries, set your intention, and take your candle home with its page of teaching.</p>
+        <ul class="checklist">
+          <li>Pour your own natural-wax candle</li>
+          <li>Choose your herbs and set your intention</li>
+          <li>Learn the spiritual teaching behind each herb</li>
+          <li>Take it home the same day</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>🔶 Copper Workshops</h3>
+        <p>Shape, hammer and polish copper by hand into a bracelet, pendant or ring. Slow, focused, grounding work — something from the earth, made by your own hands.</p>
+        <ul class="checklist">
+          <li>No experience needed</li>
+          <li>Youth, parents and elders side by side</li>
+          <li>Take your piece home the same day</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">Workshop dates, times, and places are set by the program. Contact Keith to join — see the Join section below.</p>
+  </div>
+</section>
+
 
 <!-- FOOD -->
 
@@ -709,7 +766,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- GARDENING -->
 
 
-<section class="section section-stone scene scene-plateau" id="gardening">
+<section class="section section-stone scene scene-garden" id="gardening">
   <div class="wrap">
     <p class="kicker">Grow your own</p>
     <h2>Gardening</h2>
@@ -727,7 +784,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- EARTH IS HEART — from the SYLOL Workbook -->
 
 
-<section class="section section-deep" id="earth-heart">
+<section class="section section-deep scene scene-waterfall" id="earth-heart">
   <div class="wrap">
     <p class="kicker">From the SYLOL Workbook</p>
     <h2>EARTH IS HEART</h2>
@@ -838,7 +895,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- ROOTED FOODS — from the SYLOL Workbook -->
 
 
-<section class="section section-stone" id="rooted-foods">
+<section class="section section-stone scene scene-garden" id="rooted-foods">
   <div class="wrap">
     <p class="kicker">Rooted Foods — from the SYLOL Workbook</p>
     <h2>Rooted Foods: 7-Day Smoothie Start</h2>
@@ -929,7 +986,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- 14 LAWS OF KARMA -->
 
 
-<section class="section section-black scene scene-temple" id="karma">
+<section class="section section-black scene scene-pyramids" id="karma">
   <div class="wrap">
     <p class="kicker">Shared from motivation_hustling</p>
     <h2>14 Laws of Karma</h2>
@@ -977,7 +1034,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- THE MIRROR — reality happens through you -->
 
 
-<section class="section section-stone" id="mirror">
+<section class="section section-stone scene scene-lotus" id="mirror">
   <div class="wrap">
     <p class="kicker">How the universe actually works</p>
     <h2>The Mirror: Reality Happens Through You</h2>
@@ -1061,6 +1118,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
             <li>Grounding and earthing practices</li>
             <li>Gardening and growing food</li>
             <li>Copper jewelry workshops</li>
+            <li>Herbal candle-making workshops</li>
             <li>Thermal paint — seeing your energy as colour</li>
             <li>Healthy, high-frequency foods</li>
             <li>The Seven Levels of Reality and working with your energy field</li>
@@ -1280,9 +1338,35 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/bc2028ca-b290-4679-96a9-ab1a37a96dcb.jpeg" alt="Burgundy POLARITY tee with a gold yin and yang balance scale" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Tee</span><h3>POLARITY Tee — As Above, So Below Scale</h3><p>Yin and yang weighed on the scale inside the sacred circle. As above, so below.</p><p class="selected-colour">Colour: <strong>Burgundy</strong></p><p class="jewel-price">$35</p><a class="order-this" href="#order-info" data-order="POLARITY Tee — As Above, So Below Scale">Order This Piece →</a></div></article>
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/8fbd23f8-c42e-4635-a4c8-7fa07f7d49c9.jpeg" alt="Black POLARITY hoodie with a large gold balance scale rooted below" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Hoodie</span><h3>POLARITY Hoodie — Rooted Scale</h3><p>The scale stands on roots. Polarity is balance — and balance starts from the ground up.</p><p class="selected-colour">Colour: <strong>Black</strong></p><p class="jewel-price">$65</p><a class="order-this" href="#order-info" data-order="POLARITY Hoodie — Rooted Scale">Order This Piece →</a></div></article>
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/a02895e7-1e39-497a-848a-13c15a56eb00.jpeg" alt="Navy POLARITY hoodie with a gold scale weighing a feather and a heart" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Hoodie</span><h3>POLARITY Hoodie — Weigh Your Heart</h3><p>The heart and the feather on the scale. Keep your heart light — that is the balance.</p><p class="selected-colour">Colour: <strong>Navy</strong></p><p class="jewel-price">$65</p><a class="order-this" href="#order-info" data-order="POLARITY Hoodie — Weigh Your Heart">Order This Piece →</a></div></article>
-<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" alt="Dark blue ROOTED jeans with gold roots embroidered on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Studio Collection</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="colour-label">Choose your colour:</p><div class="swatches" role="group" aria-label="Colour choices for ROOTED Jeans — Studio Collection"><button type="button" class="swatch selected" data-colour="Dark Blue" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" data-alt="Dark blue ROOTED jeans with gold roots on one back pocket" style="background:#1f2f52" aria-label="Dark Blue" title="Dark Blue"></button><button type="button" class="swatch" data-colour="Light Blue" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/9732468e-859e-42b6-91c8-76ecbee22fee.jpeg" data-alt="Light blue ROOTED jeans with gold roots on one back pocket" style="background:#8fb0d4" aria-label="Light Blue" title="Light Blue"></button><button type="button" class="swatch" data-colour="Black" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/ae52ffd8-78b8-441c-a9d3-4349c9076037.jpeg" data-alt="Black ROOTED jeans with gold roots on one back pocket" style="background:#141414" aria-label="Black" title="Black"></button><button type="button" class="swatch" data-colour="Pocket Close-Up" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/0b87a3c1-7264-4197-b3cc-f2d8a5dcc092.jpeg" data-alt="Close-up of the gold ROOTED roots embroidery on the back pocket" style="background:linear-gradient(135deg,#1f2f52 50%,#c9962e 50%)" aria-label="Pocket close-up" title="Pocket close-up"></button></div><p class="selected-colour">Your colour: <strong>Dark Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" alt="Dark blue ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Dark Blue</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Dark Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Dark Blue">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/9732468e-859e-42b6-91c8-76ecbee22fee.jpeg" alt="Light blue ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Light Blue</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Light Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Light Blue">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/ae52ffd8-78b8-441c-a9d3-4349c9076037.jpeg" alt="Black ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Black</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Black</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Black">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/0b87a3c1-7264-4197-b3cc-f2d8a5dcc092.jpeg" alt="Close-up of the gold ROOTED roots embroidery on the back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Back Pocket Close-Up</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Pocket Close-Up</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Pocket Close-Up">Order This Piece →</a></div></article>
 </div>
 
+<h3 class="shop-group-title">🕯 SYLOL Herbal Meditation Candles</h3><p class="shop-group-sub">Twenty candles, twenty real-herb scents. The wax stays plain and natural — never coloured — because colour draws its own energies in. The scent comes from real herbs set inside the candle, and every candle comes with a page of spiritual teaching to read while it burns.</p>
+<div class="shop-grid">
+<article class="product merch-card candle"><img src="assets/candle-eucalyptus.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Eucalyptus" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Eucalyptus Herbal Meditation Candle</h3><p>Clear the air and open the breath. Natural, uncoloured wax scented with real eucalyptus. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Eucalyptus Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lavender.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lavender" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lavender Herbal Meditation Candle</h3><p>Calm the mind and rest the heart. Natural, uncoloured wax scented with real lavender. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lavender Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-rosemary.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Rosemary" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Rosemary Herbal Meditation Candle</h3><p>Remembrance and a clear, focused mind. Natural, uncoloured wax scented with real rosemary. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Rosemary Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-sage.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Sage" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Sage Herbal Meditation Candle</h3><p>Cleanse the space and start fresh. Natural, uncoloured wax scented with real sage. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Sage Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-peppermint.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Peppermint" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Peppermint Herbal Meditation Candle</h3><p>Wake up, refresh, and rise. Natural, uncoloured wax scented with real peppermint. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Peppermint Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-chamomile.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Chamomile" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Chamomile Herbal Meditation Candle</h3><p>Peace, patience, and gentle rest. Natural, uncoloured wax scented with real chamomile. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Chamomile Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lemongrass.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lemongrass" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lemongrass Herbal Meditation Candle</h3><p>Clear out the old and let new energy in. Natural, uncoloured wax scented with real lemongrass. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lemongrass Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-sweet-basil.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Sweet Basil" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Sweet Basil Herbal Meditation Candle</h3><p>Blessing, abundance, and a welcoming home. Natural, uncoloured wax scented with real sweet basil. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Sweet Basil Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-thyme.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Thyme" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Thyme Herbal Meditation Candle</h3><p>Courage and strength for the day. Natural, uncoloured wax scented with real thyme. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Thyme Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-bay-leaf.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Bay Leaf" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Bay Leaf Herbal Meditation Candle</h3><p>Speak your intention and claim your victory. Natural, uncoloured wax scented with real bay leaf. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Bay Leaf Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-fennel.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Fennel" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Fennel Herbal Meditation Candle</h3><p>Protection and steady strength. Natural, uncoloured wax scented with real fennel. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Fennel Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lemon-balm.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lemon Balm" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lemon Balm Herbal Meditation Candle</h3><p>A light heart and quiet joy. Natural, uncoloured wax scented with real lemon balm. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lemon Balm Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-spearmint.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Spearmint" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Spearmint Herbal Meditation Candle</h3><p>A gentle, fresh start. Natural, uncoloured wax scented with real spearmint. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Spearmint Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-clary-sage.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Clary Sage" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Clary Sage Herbal Meditation Candle</h3><p>Clear vision and inner sight. Natural, uncoloured wax scented with real clary sage. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Clary Sage Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-marjoram.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Marjoram" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Marjoram Herbal Meditation Candle</h3><p>Comfort, love, and happiness at home. Natural, uncoloured wax scented with real marjoram. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Marjoram Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-wintergreen.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Wintergreen" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Wintergreen Herbal Meditation Candle</h3><p>Renewal through the cold seasons. Natural, uncoloured wax scented with real wintergreen. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Wintergreen Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-tea-tree.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Tea Tree" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Tea Tree Herbal Meditation Candle</h3><p>Purify and protect your space. Natural, uncoloured wax scented with real tea tree. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Tea Tree Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-citronella.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Citronella" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Citronella Herbal Meditation Candle</h3><p>Keep what is unwanted away. Natural, uncoloured wax scented with real citronella. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Citronella Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-vetiver.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Vetiver" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Vetiver Herbal Meditation Candle</h3><p>Grounding — rooted like the earth. Natural, uncoloured wax scented with real vetiver. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Vetiver Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-patchouli.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Patchouli" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Patchouli Herbal Meditation Candle</h3><p>Earth, abundance, and prosperity. Natural, uncoloured wax scented with real patchouli. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Patchouli Herbal Meditation Candle">Order This Piece →</a></div></article>
+</div>
 <h3 class="shop-group-title">⚡ ROOTED &amp; POLARITY Athletic</h3><p class="shop-group-sub">Train your body like a temple. Leggings, workout tops, bodysuits and training sets for women and men, with gold ROOTED roots and the POLARITY balance scale.</p>
 <div class="athletic-banner"><img src="assets/athletic-banner-together.webp" alt="A man and a woman stretching side by side in ROOTED and POLARITY athletic gear above a waterfall" loading="lazy" /><div class="athletic-banner-text"><span class="new-badge">NEW COLLECTION</span><p>Strong body. Clear mind. Balanced spirit.</p></div></div>
 <div class="shop-grid">
@@ -1414,6 +1498,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
           <p class="selected-colour">Your colour: <strong>Olive</strong></p>
         </div>
       </article>
+<article class="product merch-card">
+          <img src="assets/img-788ebe6df6d1fe6d.webp" alt="Black ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Black</h3><p>Black ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Black</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Black">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-0f2dc5b24ddec3a3.webp" alt="Burgundy quilted ROOTED winter jacket with a gold Eye of Horus above ROOTED on the chest" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Burgundy</h3><p>Burgundy quilted ROOTED winter jacket with a gold Eye of Horus above ROOTED on the chest. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Burgundy</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Burgundy">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-235f1e1ad12279de.webp" alt="Teal hooded ROOTED winter puffer coat with a large gold ankh above ROOTED on the chest" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Teal</h3><p>Teal hooded ROOTED winter puffer coat with a large gold ankh above ROOTED on the chest. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Teal</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Teal">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-9686f3c0c9035357.webp" alt="Purple quilted ROOTED winter jacket with ROOTED in large gold letters, gold tree roots down the front, and a small gold ankh on the sleeve" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Purple</h3><p>Purple quilted ROOTED winter jacket with ROOTED in large gold letters, gold tree roots down the front, and a small gold ankh on the sleeve. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Purple</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Purple">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-c56bd42328f256b1.webp" alt="Cream ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Cream</h3><p>Cream ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Cream</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Cream">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-6e8a1424591310f2.webp" alt="Navy blue ROOTED winter puffer coat with ROOTED in large gold letters and a gold tree with roots down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Navy</h3><p>Navy blue ROOTED winter puffer coat with ROOTED in large gold letters and a gold tree with roots down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Navy</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Navy">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-fa8a5b24db823338.webp" alt="Olive green ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Olive</h3><p>Olive green ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Olive</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Olive">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-2dff0c7cbdc8024c.webp" alt="Charcoal grey ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Charcoal Grey</h3><p>Charcoal grey ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Charcoal Grey</strong></p><a class="order-this" href="#order-info" data-order="ROOTED Winter Coats &amp; Jackets — Charcoal Grey">Order This Piece →</a></div>
+        </article>
 
       <article class="product">
         <img src="assets/img-4b08421304de683d.webp" alt="Charcoal adult puffer coat on a hanger with LAWS OF LIFE on the chest, with a matching charcoal beanie and scarf laid out below" />
@@ -1489,17 +1605,55 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
         <img src="assets/rooted-jeans-womens-light-blue.webp" alt="Women's ROOTED jeans in light blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" />
         <div class="product-body">
           <span class="product-tag">ROOTED • Women's</span>
-          <h3>Women's ROOTED Jeans</h3>
+          <h3>Women's ROOTED Jeans — Light Blue</h3>
           <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
           <p class="jewel-price">$85</p>
-          <p class="colour-label">Choose your colour:</p>
-          <div class="swatches" role="group" aria-label="Colour choices for Women's ROOTED Jeans">
-            <button type="button" class="swatch selected" data-colour="Light Blue" data-img="assets/rooted-jeans-womens-light-blue.webp" data-alt="Women's ROOTED jeans in light blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#7ea6cf" aria-label="Light Blue" title="Light Blue"></button>
-            <button type="button" class="swatch" data-colour="Black" data-img="assets/rooted-jeans-womens-black.webp" data-alt="Women's ROOTED jeans in black denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#141414" aria-label="Black" title="Black"></button>
-            <button type="button" class="swatch" data-colour="Dark Blue" data-img="assets/rooted-jeans-womens-dark-blue.webp" data-alt="Women's ROOTED jeans in dark blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" style="background:#1d3357" aria-label="Dark Blue" title="Dark Blue"></button>
-          </div>
-          <p class="selected-colour">Your colour: <strong>Light Blue</strong></p>
-          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans">Order This Piece →</a>
+          <p class="selected-colour">Colour: <strong>Light Blue</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans — Light Blue">Order This Piece →</a>
+        </div>
+      </article>
+<article class="product portrait">
+        <img src="assets/rooted-jeans-womens-black.webp" alt="Women's ROOTED jeans in black denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Women's</span>
+          <h3>Women's ROOTED Jeans — Black</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
+          <p class="jewel-price">$85</p>
+          <p class="selected-colour">Colour: <strong>Black</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans — Black">Order This Piece →</a>
+        </div>
+      </article>
+<article class="product portrait">
+        <img src="assets/rooted-jeans-womens-dark-blue.webp" alt="Women's ROOTED jeans in dark blue denim, back view, with gold embroidered tree roots across one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Women's</span>
+          <h3>Women's ROOTED Jeans — Dark Blue</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
+          <p class="jewel-price">$85</p>
+          <p class="selected-colour">Colour: <strong>Dark Blue</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans — Dark Blue">Order This Piece →</a>
+        </div>
+      </article>
+<article class="product portrait">
+        <img src="assets/rooted-jeans-womens-stone-grey.webp" alt="Women's ROOTED jeans in stone grey denim, back view, with gold embroidered tree roots on one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Women's</span>
+          <h3>Women's ROOTED Jeans — Stone Grey</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
+          <p class="jewel-price">$85</p>
+          <p class="selected-colour">Colour: <strong>Stone Grey</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans — Stone Grey">Order This Piece →</a>
+        </div>
+      </article>
+<article class="product portrait">
+        <img src="assets/rooted-jeans-womens-sand.webp" alt="Women's ROOTED jeans in sand, back view, with gold embroidered tree roots on one back pocket only and nothing down the leg" />
+        <div class="product-body">
+          <span class="product-tag">ROOTED • Women's</span>
+          <h3>Women's ROOTED Jeans — Sand</h3>
+          <p>Gold roots embroidered across one back pocket only — nothing down the leg. Made to be worn with confidence, rooted in who you are. Shown from the back so you can see the pocket work.</p>
+          <p class="jewel-price">$85</p>
+          <p class="selected-colour">Colour: <strong>Sand</strong></p>
+          <a class="order-this" href="#order-info" data-order="Women's ROOTED Jeans — Sand">Order This Piece →</a>
         </div>
       </article>
     </div>
@@ -1695,7 +1849,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- COPPER JEWELRY SHOP -->
 
 
-<section class="section section-black" id="jewelry">
+<section class="section section-black scene scene-plateau" id="jewelry">
   <div class="wrap">
     <p class="kicker">From the copper workshop</p>
     <h2>Copper Jewelry Shop</h2>
@@ -1789,7 +1943,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <!-- JOIN THE SYLOL COMMUNITY — APPLICATION -->
 
 
-<section class="section section-deep" id="join-community">
+<section class="section section-deep scene scene-temple" id="join-community">
   <div class="wrap narrow">
     <p class="kicker">Get things up and running — together</p>
     <h2>Join the SYLOL Community</h2>
@@ -1860,7 +2014,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     <div class="merch-filters" role="group" aria-label="Filter the merchandise by kind">
       <button type="button" class="merch-filter selected" data-filter="all">All Merch</button>
       <button type="button" class="merch-filter" data-filter="clothing">Clothing</button>
-      <button type="button" class="merch-filter" data-filter="athletic">Athletic</button><button type="button" class="merch-filter" data-filter="winter">Winter</button>
+      <button type="button" class="merch-filter" data-filter="candles">Candles</button><button type="button" class="merch-filter" data-filter="athletic">Athletic</button><button type="button" class="merch-filter" data-filter="winter">Winter</button>
       <button type="button" class="merch-filter" data-filter="copper">Copper Cups</button>
       <button type="button" class="merch-filter" data-filter="glasses">Glasses</button>
       <button type="button" class="merch-filter" data-filter="jewelry">Jewelry &amp; Watches</button>
@@ -1989,7 +2143,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
       </div>
     </div>
 
-    <div class="merch-group" data-cat="athletic"><h3 class="shop-group-title">⚡ ROOTED &amp; POLARITY Athletic</h3><p class="shop-group-sub">Train your body like a temple. Leggings, workout tops, bodysuits and training sets for women and men, with gold ROOTED roots and the POLARITY balance scale.</p>
+    <div class="merch-group" data-cat="candles"><h3 class="shop-group-title">🕯 SYLOL Herbal Meditation Candles</h3><p class="shop-group-sub">Twenty candles, twenty real-herb scents. The wax stays plain and natural — never coloured — because colour draws its own energies in. The scent comes from real herbs set inside the candle, and every candle comes with a page of spiritual teaching to read while it burns.</p>
+<div class="shop-grid">
+<article class="product merch-card candle"><img src="assets/candle-eucalyptus.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Eucalyptus" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Eucalyptus Herbal Meditation Candle</h3><p>Clear the air and open the breath. Natural, uncoloured wax scented with real eucalyptus. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Eucalyptus Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lavender.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lavender" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lavender Herbal Meditation Candle</h3><p>Calm the mind and rest the heart. Natural, uncoloured wax scented with real lavender. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lavender Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-rosemary.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Rosemary" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Rosemary Herbal Meditation Candle</h3><p>Remembrance and a clear, focused mind. Natural, uncoloured wax scented with real rosemary. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Rosemary Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-sage.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Sage" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Sage Herbal Meditation Candle</h3><p>Cleanse the space and start fresh. Natural, uncoloured wax scented with real sage. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Sage Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-peppermint.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Peppermint" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Peppermint Herbal Meditation Candle</h3><p>Wake up, refresh, and rise. Natural, uncoloured wax scented with real peppermint. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Peppermint Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-chamomile.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Chamomile" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Chamomile Herbal Meditation Candle</h3><p>Peace, patience, and gentle rest. Natural, uncoloured wax scented with real chamomile. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Chamomile Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lemongrass.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lemongrass" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lemongrass Herbal Meditation Candle</h3><p>Clear out the old and let new energy in. Natural, uncoloured wax scented with real lemongrass. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lemongrass Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-sweet-basil.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Sweet Basil" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Sweet Basil Herbal Meditation Candle</h3><p>Blessing, abundance, and a welcoming home. Natural, uncoloured wax scented with real sweet basil. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Sweet Basil Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-thyme.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Thyme" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Thyme Herbal Meditation Candle</h3><p>Courage and strength for the day. Natural, uncoloured wax scented with real thyme. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Thyme Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-bay-leaf.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Bay Leaf" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Bay Leaf Herbal Meditation Candle</h3><p>Speak your intention and claim your victory. Natural, uncoloured wax scented with real bay leaf. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Bay Leaf Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-fennel.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Fennel" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Fennel Herbal Meditation Candle</h3><p>Protection and steady strength. Natural, uncoloured wax scented with real fennel. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Fennel Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-lemon-balm.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Lemon Balm" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Lemon Balm Herbal Meditation Candle</h3><p>A light heart and quiet joy. Natural, uncoloured wax scented with real lemon balm. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Lemon Balm Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-spearmint.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Spearmint" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Spearmint Herbal Meditation Candle</h3><p>A gentle, fresh start. Natural, uncoloured wax scented with real spearmint. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Spearmint Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-clary-sage.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Clary Sage" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Clary Sage Herbal Meditation Candle</h3><p>Clear vision and inner sight. Natural, uncoloured wax scented with real clary sage. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Clary Sage Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-marjoram.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Marjoram" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Marjoram Herbal Meditation Candle</h3><p>Comfort, love, and happiness at home. Natural, uncoloured wax scented with real marjoram. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Marjoram Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-wintergreen.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Wintergreen" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Wintergreen Herbal Meditation Candle</h3><p>Renewal through the cold seasons. Natural, uncoloured wax scented with real wintergreen. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Wintergreen Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-tea-tree.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Tea Tree" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Tea Tree Herbal Meditation Candle</h3><p>Purify and protect your space. Natural, uncoloured wax scented with real tea tree. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Tea Tree Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-citronella.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Citronella" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Citronella Herbal Meditation Candle</h3><p>Keep what is unwanted away. Natural, uncoloured wax scented with real citronella. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Citronella Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-vetiver.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Vetiver" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Vetiver Herbal Meditation Candle</h3><p>Grounding — rooted like the earth. Natural, uncoloured wax scented with real vetiver. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Vetiver Herbal Meditation Candle">Order This Piece →</a></div></article>
+<article class="product merch-card candle"><img src="assets/candle-patchouli.webp" alt="SYLOL herbal meditation candle in natural wax, gold ROOTED label reading Patchouli" loading="lazy" /><div class="product-body"><span class="product-tag">SYLOL • ROOTED Candle</span><h3>Patchouli Herbal Meditation Candle</h3><p>Earth, abundance, and prosperity. Natural, uncoloured wax scented with real patchouli. Comes with a page of spiritual teaching.</p><p class="jewel-price">$25</p><a class="order-this" href="#order-info" data-order="SYLOL Patchouli Herbal Meditation Candle">Order This Piece →</a></div></article>
+</div>
+</div>
+<div class="merch-group" data-cat="athletic"><h3 class="shop-group-title">⚡ ROOTED &amp; POLARITY Athletic</h3><p class="shop-group-sub">Train your body like a temple. Leggings, workout tops, bodysuits and training sets for women and men, with gold ROOTED roots and the POLARITY balance scale.</p>
 <div class="athletic-banner"><img src="assets/athletic-banner-together.webp" alt="A man and a woman stretching side by side in ROOTED and POLARITY athletic gear above a waterfall" loading="lazy" /><div class="athletic-banner-text"><span class="new-badge">NEW COLLECTION</span><p>Strong body. Clear mind. Balanced spirit.</p></div></div>
 <div class="shop-grid">
 <article class="product merch-card athletic"><img src="assets/athletic-rooted-leggings-black.webp" alt="Woman in black ROOTED leggings with gold roots up one leg and a black ROOTED sports bra" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Women's Set</span><h3>ROOTED Leggings &amp; Sports Bra</h3><p>High-waisted leggings with gold roots climbing one leg, and a sports bra with ROOTED across the band. Stay grounded through every pose.</p><p class="selected-colour">Colour: <strong>Black</strong></p><p class="jewel-price">$85 set</p><a class="order-this" href="#order-info" data-order="ROOTED Leggings &amp; Sports Bra">Order This Piece →</a></div></article>
@@ -2011,7 +2189,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/bc2028ca-b290-4679-96a9-ab1a37a96dcb.jpeg" alt="Burgundy POLARITY tee with a gold yin and yang balance scale" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Tee</span><h3>POLARITY Tee — As Above, So Below Scale</h3><p>Yin and yang weighed on the scale inside the sacred circle. As above, so below.</p><p class="selected-colour">Colour: <strong>Burgundy</strong></p><p class="jewel-price">$35</p><a class="order-this" href="#order-info" data-order="POLARITY Tee — As Above, So Below Scale">Order This Piece →</a></div></article>
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/8fbd23f8-c42e-4635-a4c8-7fa07f7d49c9.jpeg" alt="Black POLARITY hoodie with a large gold balance scale rooted below" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Hoodie</span><h3>POLARITY Hoodie — Rooted Scale</h3><p>The scale stands on roots. Polarity is balance — and balance starts from the ground up.</p><p class="selected-colour">Colour: <strong>Black</strong></p><p class="jewel-price">$65</p><a class="order-this" href="#order-info" data-order="POLARITY Hoodie — Rooted Scale">Order This Piece →</a></div></article>
 <article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/a02895e7-1e39-497a-848a-13c15a56eb00.jpeg" alt="Navy POLARITY hoodie with a gold scale weighing a feather and a heart" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">POLARITY • Hoodie</span><h3>POLARITY Hoodie — Weigh Your Heart</h3><p>The heart and the feather on the scale. Keep your heart light — that is the balance.</p><p class="selected-colour">Colour: <strong>Navy</strong></p><p class="jewel-price">$65</p><a class="order-this" href="#order-info" data-order="POLARITY Hoodie — Weigh Your Heart">Order This Piece →</a></div></article>
-<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" alt="Dark blue ROOTED jeans with gold roots embroidered on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Studio Collection</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="colour-label">Choose your colour:</p><div class="swatches" role="group" aria-label="Colour choices for ROOTED Jeans — Studio Collection"><button type="button" class="swatch selected" data-colour="Dark Blue" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" data-alt="Dark blue ROOTED jeans with gold roots on one back pocket" style="background:#1f2f52" aria-label="Dark Blue" title="Dark Blue"></button><button type="button" class="swatch" data-colour="Light Blue" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/9732468e-859e-42b6-91c8-76ecbee22fee.jpeg" data-alt="Light blue ROOTED jeans with gold roots on one back pocket" style="background:#8fb0d4" aria-label="Light Blue" title="Light Blue"></button><button type="button" class="swatch" data-colour="Black" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/ae52ffd8-78b8-441c-a9d3-4349c9076037.jpeg" data-alt="Black ROOTED jeans with gold roots on one back pocket" style="background:#141414" aria-label="Black" title="Black"></button><button type="button" class="swatch" data-colour="Pocket Close-Up" data-img="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/0b87a3c1-7264-4197-b3cc-f2d8a5dcc092.jpeg" data-alt="Close-up of the gold ROOTED roots embroidery on the back pocket" style="background:linear-gradient(135deg,#1f2f52 50%,#c9962e 50%)" aria-label="Pocket close-up" title="Pocket close-up"></button></div><p class="selected-colour">Your colour: <strong>Dark Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/2f190897-0a06-4f7f-a0d8-c458e6e6423f.jpeg" alt="Dark blue ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Dark Blue</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Dark Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Dark Blue">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/9732468e-859e-42b6-91c8-76ecbee22fee.jpeg" alt="Light blue ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Light Blue</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Light Blue</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Light Blue">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/ae52ffd8-78b8-441c-a9d3-4349c9076037.jpeg" alt="Black ROOTED jeans with gold roots on one back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Black</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Black</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Black">Order This Piece →</a></div></article>
+<article class="product merch-card"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/8a5e0601-7f4c-4aef-8b7f-902095f79a53/0b87a3c1-7264-4197-b3cc-f2d8a5dcc092.jpeg" alt="Close-up of the gold ROOTED roots embroidery on the back pocket" loading="lazy" /><div class="product-body"><span class="new-badge">NEW</span><span class="product-tag">ROOTED • Jeans</span><h3>ROOTED Jeans — Back Pocket Close-Up</h3><p>Gold roots and ROOTED on one back pocket only. Clean legs, nothing down the side. Stay grounded wherever you walk.</p><p class="selected-colour">Colour: <strong>Pocket Close-Up</strong></p><p class="jewel-price">$85</p><a class="order-this" href="#order-info" data-order="ROOTED Jeans — Studio Collection — Pocket Close-Up">Order This Piece →</a></div></article>
 </div>
 
 <h3 class="shop-group-title">☯ POLARITY — Balance</h3><p class="shop-group-sub">Polarity means balance. Yin and yang, sun and moon, as above so below, as within so without — opposites holding each other whole. Tap a colour and the garment itself changes to that colour.</p><div class="shop-grid"><article class="product merch-card"><img src="assets/polarity-sun-moon-hoodie-black.webp" alt="Black POLARITY Hoodie — Sun &amp; Moon" loading="lazy" /><div class="product-body"><span class="product-tag">POLARITY • Hoodie</span><h3>POLARITY Hoodie — Sun & Moon</h3><p>Yin and yang as sun and moon around the ankh. As above, so below — polarity is balance, light and dark holding each other. Tap a colour — the picture changes to that colour.</p><p class="jewel-price">$65</p>
@@ -2042,7 +2223,35 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
       <div class="shop-grid">
         <article class="product merch-card">
           <img src="assets/img-788ebe6df6d1fe6d.webp" alt="Black ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
-          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coats &amp; Jackets</h3><p>Eight colours of ROOTED winter coats and jackets. Most carry ROOTED in big gold letters with gold roots running down the front — burgundy carries the gold Eye of Horus, and teal carries the gold ankh. Tap a colour — the picture changes to that coat.</p><p class="jewel-price">$125</p><p class="colour-label">Choose your colour:</p><div class="swatches" role="group" aria-label="Colour choices for ROOTED Winter Coats and Jackets"><button type="button" class="swatch selected" data-colour="Black" data-img="assets/img-788ebe6df6d1fe6d.webp" data-alt="Black ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" style="background:#141414" aria-label="Black" title="Black"></button><button type="button" class="swatch" data-colour="Burgundy" data-img="assets/img-0f2dc5b24ddec3a3.webp" data-alt="Burgundy quilted ROOTED winter jacket with a gold Eye of Horus above ROOTED on the chest" style="background:#5e1224" aria-label="Burgundy" title="Burgundy"></button><button type="button" class="swatch" data-colour="Teal" data-img="assets/img-235f1e1ad12279de.webp" data-alt="Teal hooded ROOTED winter puffer coat with a large gold ankh above ROOTED on the chest" style="background:#0f5563" aria-label="Teal" title="Teal"></button><button type="button" class="swatch" data-colour="Purple" data-img="assets/img-9686f3c0c9035357.webp" data-alt="Purple quilted ROOTED winter jacket with ROOTED in large gold letters, gold tree roots down the front, and a small gold ankh on the sleeve" style="background:#4b1d7a" aria-label="Purple" title="Purple"></button><button type="button" class="swatch" data-colour="Cream" data-img="assets/img-c56bd42328f256b1.webp" data-alt="Cream ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" style="background:#ede3c8" aria-label="Cream" title="Cream"></button><button type="button" class="swatch" data-colour="Navy" data-img="assets/img-6e8a1424591310f2.webp" data-alt="Navy blue ROOTED winter puffer coat with ROOTED in large gold letters and a gold tree with roots down the front" style="background:#1a2547" aria-label="Navy" title="Navy"></button><button type="button" class="swatch" data-colour="Olive" data-img="assets/img-fa8a5b24db823338.webp" data-alt="Olive green ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" style="background:#5a6236" aria-label="Olive" title="Olive"></button><button type="button" class="swatch" data-colour="Charcoal Grey" data-img="assets/img-2dff0c7cbdc8024c.webp" data-alt="Charcoal grey ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" style="background:#5c5c60" aria-label="Charcoal Grey" title="Charcoal Grey"></button></div><p class="selected-colour">Your colour: <strong>Black</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets">Order This Piece →</a></div>
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Black</h3><p>Black ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Black</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Black">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-0f2dc5b24ddec3a3.webp" alt="Burgundy quilted ROOTED winter jacket with a gold Eye of Horus above ROOTED on the chest" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Burgundy</h3><p>Burgundy quilted ROOTED winter jacket with a gold Eye of Horus above ROOTED on the chest. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Burgundy</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Burgundy">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-235f1e1ad12279de.webp" alt="Teal hooded ROOTED winter puffer coat with a large gold ankh above ROOTED on the chest" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Teal</h3><p>Teal hooded ROOTED winter puffer coat with a large gold ankh above ROOTED on the chest. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Teal</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Teal">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-9686f3c0c9035357.webp" alt="Purple quilted ROOTED winter jacket with ROOTED in large gold letters, gold tree roots down the front, and a small gold ankh on the sleeve" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Purple</h3><p>Purple quilted ROOTED winter jacket with ROOTED in large gold letters, gold tree roots down the front, and a small gold ankh on the sleeve. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Purple</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Purple">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-c56bd42328f256b1.webp" alt="Cream ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Cream</h3><p>Cream ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Cream</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Cream">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-6e8a1424591310f2.webp" alt="Navy blue ROOTED winter puffer coat with ROOTED in large gold letters and a gold tree with roots down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Navy</h3><p>Navy blue ROOTED winter puffer coat with ROOTED in large gold letters and a gold tree with roots down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Navy</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Navy">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-fa8a5b24db823338.webp" alt="Olive green ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Olive</h3><p>Olive green ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Olive</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Olive">Order This Piece →</a></div>
+        </article>
+<article class="product merch-card">
+          <img src="assets/img-2dff0c7cbdc8024c.webp" alt="Charcoal grey ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front" loading="lazy" />
+          <div class="product-body"><span class="product-tag">ROOTED • Winter Coat</span><h3>ROOTED Winter Coat — Charcoal Grey</h3><p>Charcoal grey ROOTED winter puffer coat with ROOTED in large gold letters and gold tree roots running down the front. Warm, built for Ohio winters, and made to keep you grounded.</p><p class="jewel-price">$125</p><p class="selected-colour">Colour: <strong>Charcoal Grey</strong></p><a class="order-this" href="#merch-order" data-order="ROOTED Winter Coats &amp; Jackets — Charcoal Grey">Order This Piece →</a></div>
         </article>
         <article class="product merch-card">
           <img src="assets/img-f16fa965ae7986c8.webp" alt="Olive green adult puffer coat on a hanger with ROOTED on the chest, with a matching olive beanie and scarf laid out below" loading="lazy" />
@@ -2246,9 +2455,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <script src="images12.js?v=jeans1"></script>
 <script src="images13.js?v=colorfix1"></script>
 <script src="images14.js?v=athletic1"></script>
+<script src="images15.js?v=candles1"></script>
+<script src="images16.js?v=newpics1"></script>
 <script>
 (function(){var d=window.SYLOL_IMG||{};
 document.documentElement.style.setProperty('--ankh-watermark','url('+d['assets/img-512ca583967bc653.webp']+')');
+document.documentElement.style.setProperty('--scene-lotus','url('+d['assets/scene-lotus.webp']+')');
+document.documentElement.style.setProperty('--scene-pyramids','url('+d['assets/scene-pyramids.webp']+')');
+document.documentElement.style.setProperty('--scene-garden','url('+d['assets/scene-garden.webp']+')');
+document.documentElement.style.setProperty('--scene-cave','url('+d['assets/scene-cave.webp']+')');
 document.querySelectorAll('img[src^="assets/"]').forEach(function(el){var v=d[el.getAttribute('src')];if(v)el.src=v;});
 document.querySelectorAll('[data-img^="assets/"]').forEach(function(el){var v=d[el.getAttribute('data-img')];if(v)el.setAttribute('data-img',v);});
 })();
@@ -2593,3 +2808,206 @@ document.querySelectorAll('[data-img^="assets/"]').forEach(function(el){var v=d[
   }
 })();
 </script>
+
+<div id="sylolLightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
+  <button type="button" class="lb-btn lb-close" aria-label="Close picture viewer">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous picture">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next picture">›</button>
+  <div class="lb-stage">
+    <img class="lb-img" src="" alt="" draggable="false" />
+  </div>
+  <div class="lb-bar">
+    <span class="lb-caption"></span>
+    <span class="lb-count" aria-live="polite"></span>
+    <span class="lb-zoom">
+      <button type="button" class="lb-out" aria-label="Zoom out">−</button>
+      <button type="button" class="lb-reset">Reset</button>
+      <button type="button" class="lb-in" aria-label="Zoom in">+</button>
+    </span>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Picture viewer — tap any product or book picture to see it big.
+  // Pieces with colour swatches flip through every colour picture of
+  // that piece; zoom with the buttons, the mouse wheel, a double tap,
+  // or a pinch, and drag to look around while zoomed in.
+  var lb = document.getElementById("sylolLightbox");
+  if (!lb) { return; }
+  var stage = lb.querySelector(".lb-stage");
+  var img = lb.querySelector(".lb-img");
+  var caption = lb.querySelector(".lb-caption");
+  var count = lb.querySelector(".lb-count");
+  var prevBtn = lb.querySelector(".lb-prev");
+  var nextBtn = lb.querySelector(".lb-next");
+  var pics = [], idx = 0, card = null, title = "", lastFocus = null;
+  var scale = 1, tx = 0, ty = 0;
+
+  function applyTransform() {
+    img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    stage.classList.toggle("zoomed", scale > 1);
+    stage.style.cursor = scale > 1 ? "" : "zoom-in";
+  }
+  function setScale(s) {
+    scale = Math.min(4, Math.max(1, s));
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyTransform();
+  }
+  function resetZoom() { scale = 1; tx = 0; ty = 0; applyTransform(); }
+
+  function syncCard() {
+    // Keep the card under the viewer on the same picture + colour,
+    // so closing the viewer leaves the piece showing what you picked.
+    if (!card || !pics.length) { return; }
+    var p = pics[idx];
+    var cimg = card.querySelector("img");
+    if (cimg && cimg.src !== p.src) {
+      cimg.src = p.src;
+      if (p.alt) { cimg.alt = p.alt; }
+    }
+    var sw = card.querySelectorAll(".swatch");
+    for (var i = 0; i < sw.length; i++) {
+      var on = sw[i].getAttribute("data-img") === p.src;
+      sw[i].classList.toggle("selected", on);
+      if (on) {
+        var lbl = card.querySelector(".selected-colour strong");
+        var c = sw[i].getAttribute("data-colour");
+        if (lbl && c) { lbl.textContent = c; }
+      }
+    }
+  }
+
+  function show(i) {
+    if (!pics.length) { return; }
+    idx = ((i % pics.length) + pics.length) % pics.length;
+    var p = pics[idx];
+    img.src = p.src;
+    img.alt = p.alt || "";
+    caption.textContent = title + (p.label ? " — " + p.label : "");
+    count.textContent = pics.length > 1 ? (idx + 1) + " of " + pics.length : "";
+    prevBtn.style.display = pics.length > 1 ? "" : "none";
+    nextBtn.style.display = pics.length > 1 ? "" : "none";
+    resetZoom();
+    syncCard();
+  }
+
+  function collect(cardEl, clickedImg) {
+    var list = [], seen = {};
+    var sw = cardEl ? cardEl.querySelectorAll(".swatches .swatch") : [];
+    for (var i = 0; i < sw.length; i++) {
+      var s = sw[i].getAttribute("data-img");
+      if (s && !seen[s]) {
+        seen[s] = 1;
+        list.push({ src: s, alt: sw[i].getAttribute("data-alt") || "", label: sw[i].getAttribute("data-colour") || "" });
+      }
+    }
+    if (!list.length && clickedImg) {
+      list.push({ src: clickedImg.src, alt: clickedImg.alt || "", label: "" });
+    }
+    return list;
+  }
+
+  function openLb(cardEl, clickedImg) {
+    pics = collect(cardEl, clickedImg);
+    if (!pics.length) { return; }
+    card = cardEl;
+    var h3 = cardEl ? cardEl.querySelector("h3") : null;
+    title = h3 ? h3.textContent : (clickedImg ? (clickedImg.alt || "") : "");
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    var start = 0, cur = clickedImg ? clickedImg.src : "";
+    for (var i = 0; i < pics.length; i++) { if (pics[i].src === cur) { start = i; break; } }
+    show(start);
+    lb.querySelector(".lb-close").focus();
+  }
+
+  function closeLb() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+
+  var imgs = document.querySelectorAll(".product img, .book-card img");
+  for (var n = 0; n < imgs.length; n++) {
+    imgs[n].addEventListener("click", function () {
+      openLb(this.closest(".product, .book-card"), this);
+    });
+  }
+
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  prevBtn.addEventListener("click", function () { show(idx - 1); });
+  nextBtn.addEventListener("click", function () { show(idx + 1); });
+  lb.querySelector(".lb-in").addEventListener("click", function () { setScale(scale * 1.4); });
+  lb.querySelector(".lb-out").addEventListener("click", function () { setScale(scale / 1.4); });
+  lb.querySelector(".lb-reset").addEventListener("click", resetZoom);
+  lb.addEventListener("click", function (ev) { if (ev.target === lb) { closeLb(); } });
+
+  document.addEventListener("keydown", function (ev) {
+    if (lb.hidden) { return; }
+    if (ev.key === "Escape") { closeLb(); }
+    else if (ev.key === "ArrowLeft") { show(idx - 1); }
+    else if (ev.key === "ArrowRight") { show(idx + 1); }
+    else if (ev.key === "+" || ev.key === "=") { setScale(scale * 1.25); }
+    else if (ev.key === "-") { setScale(scale / 1.25); }
+    else if (ev.key === "0") { resetZoom(); }
+  });
+
+  stage.addEventListener("wheel", function (ev) {
+    ev.preventDefault();
+    setScale(scale * (ev.deltaY < 0 ? 1.15 : 0.87));
+  }, { passive: false });
+
+  stage.addEventListener("dblclick", function () {
+    if (scale > 1) { resetZoom(); } else { setScale(2.5); }
+  });
+
+  // Drag to pan while zoomed; two-finger pinch to zoom.
+  var pointers = {}, dragStart = null, pinchStart = null, moved = 0;
+  function pdist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+  stage.addEventListener("pointerdown", function (ev) {
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      pinchStart = { d: pdist(pointers[ids[0]], pointers[ids[1]]), scale: scale };
+      dragStart = null;
+    } else {
+      dragStart = { x: ev.clientX, y: ev.clientY, tx: tx, ty: ty };
+      moved = 0;
+    }
+  });
+  stage.addEventListener("pointermove", function (ev) {
+    if (!pointers[ev.pointerId]) { return; }
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2 && pinchStart) {
+      var nd = pdist(pointers[ids[0]], pointers[ids[1]]);
+      if (pinchStart.d > 0) { setScale(pinchStart.scale * nd / pinchStart.d); }
+    } else if (dragStart) {
+      var dx = ev.clientX - dragStart.x, dy = ev.clientY - dragStart.y;
+      moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+      if (scale > 1) {
+        tx = dragStart.tx + dx;
+        ty = dragStart.ty + dy;
+        applyTransform();
+      }
+    }
+  });
+  function endPointer(ev) {
+    delete pointers[ev.pointerId];
+    var left = Object.keys(pointers).length;
+    if (left < 2) { pinchStart = null; }
+    if (left === 0) {
+      // A plain tap on the empty stage (not on the picture) closes.
+      if (dragStart && moved < 6 && ev.target === stage && scale === 1) { closeLb(); }
+      dragStart = null;
+    }
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+})();
+</script>
+</body>
+</html>
